@@ -66,28 +66,28 @@ func TestHAConnPoolRetriesFailedRefresh(t *testing.T) {
 	}
 }
 
-func TestHAConnPoolPurgeWaitsForLock(t *testing.T) {
+func TestHAConnPoolInvalidateWaitsForLock(t *testing.T) {
 	pool := NewConnPool[*haPoolConn](NewMemConnRepo(), func(*Connection) (*haPoolConn, error) {
 		return &haPoolConn{}, nil
 	})
-	pool.m.Lock()
+	pool.cacheMu.Lock()
 	finished := make(chan struct{})
-	go func() { pool.Purge(); close(finished) }()
+	go func() { pool.Invalidate("test"); close(finished) }()
 	select {
 	case <-finished:
-		pool.m.Unlock()
-		t.Fatal("Purge accessed the pool without acquiring its mutex")
+		pool.cacheMu.Unlock()
+		t.Fatal("Invalidate accessed the pool without acquiring its mutex")
 	case <-time.After(100 * time.Millisecond):
-		pool.m.Unlock()
+		pool.cacheMu.Unlock()
 	}
 	select {
 	case <-finished:
 	case <-time.After(5 * time.Second):
-		t.Fatal("Purge did not finish after the mutex was released")
+		t.Fatal("Invalidate did not finish after the mutex was released")
 	}
 }
 
-func TestHAConnPoolConcurrentPurgeAndRefresh(t *testing.T) {
+func TestHAConnPoolConcurrentInvalidateAndRefresh(t *testing.T) {
 	repo := NewMemConnRepo()
 	_, _ = repo.Save(&Connection{Id: "test"})
 	pool := NewConnPool[*haPoolConn](repo, func(*Connection) (*haPoolConn, error) {
@@ -100,7 +100,7 @@ func TestHAConnPoolConcurrentPurgeAndRefresh(t *testing.T) {
 			defer workers.Done()
 			for i := 0; i < 1000; i++ {
 				_ = pool.Refresh("test")
-				pool.Purge()
+				pool.Invalidate("test")
 				_, _ = pool.Get("test")
 			}
 		}()

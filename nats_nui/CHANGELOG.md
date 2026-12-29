@@ -1,3 +1,14 @@
+# 0.5.6
+
+- Update the pinned NUI development fork to `50f96b41` (`v0.9.4-pre.1`), rebased on
+  upstream main (`6c268778`) with Object Store support, hardened CBOR/CDDL validation
+  (`@cbortech/cbor` 0.27.3), consolidated Subjects Explorer, and connection/WebSocket/shutdown fixes.
+- Update the Go builder image to `golang:1.27.5-alpine`, runtime base image to
+  `ghcr.io/nats-nui/nui:0.11.0`, and refresh the Go and frontend dependency overlays.
+- Remove superseded `connection-pool.patch` and `connection-events.patch` now included
+  in the pinned fork and rebase the remaining ingress, logging, schema containment and
+  bucket recovery patches.
+
 # 0.5.5
 
 - Bundle the authoritative CDDL for linked Hearth feedback, sampled guidance

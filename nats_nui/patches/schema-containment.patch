@@ -1,6 +1,6 @@
---- a/internal/protoschema/filesystem_repo.go
-+++ b/internal/protoschema/filesystem_repo.go
-@@ -37,7 +37,7 @@
+--- a/internal/schemas/protoschema/filesystem_repo.go
++++ b/internal/schemas/protoschema/filesystem_repo.go
+@@ -37,7 +37,7 @@ func (r *FileSystemProtoRepo) AllInPath(dir string) (map[string]*ProtoSchema, er
  		}
  
  		// Skip directories and non-.proto files
@@ -9,7 +9,7 @@
  			return nil
  		}
  
-@@ -76,6 +76,9 @@
+@@ -76,6 +76,9 @@ func (r *FileSystemProtoRepo) GetByIdInPath(id, dir string) (*ProtoSchema, error
  	if id == "" {
  		return nil, errors.New("schema ID cannot be empty")
  	}
@@ -19,7 +19,7 @@
  	filePath := filepath.Join(dir, id+".proto")
  	relPath := id + ".proto"
  
-@@ -89,7 +92,16 @@
+@@ -89,7 +92,16 @@ func (r *FileSystemProtoRepo) GetByIdInPath(id, dir string) (*ProtoSchema, error
  
  // loadSchemaFromFile loads a ProtoSchema from a file
  func (r *FileSystemProtoRepo) loadSchemaFromFile(filePath, id, relPath string) (*ProtoSchema, error) {

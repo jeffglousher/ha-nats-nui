@@ -1,8 +1,7 @@
-diff --git a/internal/cddlschema/filesystem_repo.go b/internal/cddlschema/filesystem_repo.go
-index 33b88428..7323b607 100644
---- a/internal/cddlschema/filesystem_repo.go
-+++ b/internal/cddlschema/filesystem_repo.go
-@@ -46,7 +46,7 @@ func (r *FileSystemCddlRepo) AllInPath(dir string) (map[string]*CddlSchema, erro
+diff --git a/internal/schemas/cddlschema/filesystem_repo.go b/internal/schemas/cddlschema/filesystem_repo.go
+--- a/internal/schemas/cddlschema/filesystem_repo.go
++++ b/internal/schemas/cddlschema/filesystem_repo.go
+@@ -52,7 +52,7 @@ func (r *FileSystemCddlRepo) AllInPath(dir string) (map[string]*CddlSchema, erro
  			return err
  		}
  
@@ -11,7 +10,7 @@ index 33b88428..7323b607 100644
  			return nil
  		}
  
-@@ -120,7 +120,12 @@ func (r *FileSystemCddlRepo) GetByIdInPath(id, dir string) (*CddlSchema, error)
+@@ -129,7 +129,12 @@ func (r *FileSystemCddlRepo) GetByIdInPath(id, dir string) (*CddlSchema, error)
  }
  
  func (r *FileSystemCddlRepo) loadSchemaFromFile(filePath, id, relPath string) (*CddlSchema, error) {
