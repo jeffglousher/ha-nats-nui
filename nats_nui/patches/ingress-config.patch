@@ -1,14 +1,21 @@
 diff --git a/frontend/src/stores/layout/index.ts b/frontend/src/stores/layout/index.ts
 --- a/frontend/src/stores/layout/index.ts
 +++ b/frontend/src/stores/layout/index.ts
-@@ -40,9 +40,16 @@ export const THEMES: { label: string, value: ThemeType }[] = [
- 	{ label: "BORING", value: "boring" },
- ]
+@@ -1,5 +1,5 @@
+ import { StoreOf, createStore } from "@priolo/jon"
+-import { ThemeType, applyTheme } from "@/themes"
++import { THEMES, ThemeType, applyTheme } from "@/themes"
+ 
+ 
+ 
+@@ -28,11 +28,18 @@ export interface LayoutStore extends StoreOf<typeof setup> { }
+ const layoutSo = createStore(setup) as LayoutStore
+ export default layoutSo
  
 -async function loadConfig() {
 -	const res = await fetch("/config.json")
--	const config:any = await res.json()
--	layoutSo.state.theme = (localStorage.getItem('theme') ?? config.theme ?? 'redeye') as ThemeType
+-	const config: any = await res.json()
+-	const theme = (localStorage.getItem('theme') ?? config.theme ?? 'redeye') as ThemeType
 +export async function loadConfig() {
 +	let configured: unknown
 +	try {
@@ -18,7 +25,9 @@ diff --git a/frontend/src/stores/layout/index.ts b/frontend/src/stores/layout/in
 +		// Optional configuration must not reject application startup.
 +	}
 +	const saved = localStorage.getItem('theme')
-+	const theme = saved ?? configured
-+	layoutSo.state.theme = theme === 'boring' ? 'boring' : 'redeye'
++	const candidate = saved ?? configured
++	const theme: ThemeType = THEMES.some(t => t.value === candidate) ? candidate as ThemeType : 'redeye'
+ 	layoutSo.state.theme = theme
+ 	applyTheme(theme)
  }
  loadConfig();

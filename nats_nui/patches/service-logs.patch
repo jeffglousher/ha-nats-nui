@@ -1,10 +1,12 @@
 --- a/internal/nui/server.go
 +++ b/internal/nui/server.go
-@@ -2,14 +2,12 @@
- 
+@@ -3,14 +3,12 @@ package nui
  import (
  	"context"
+ 	"errors"
 -	"log/slog"
+ 	"net"
+ 	"time"
  
  	"github.com/gofiber/contrib/websocket"
  	"github.com/gofiber/fiber/v2"
@@ -13,17 +15,21 @@
  	"github.com/nats-nui/nui/pkg/logging"
 -	slogfiber "github.com/samber/slog-fiber"
  )
+@@ -29,19 +27,16 @@ type App struct {
+ func NewServer(port string, nui *Nui, l logging.Slogger, isDesktop bool) *App {
  
- type App struct {
-@@ -26,14 +24,11 @@
+ 	app := &App{
  		App: fiber.New(
  			fiber.Config{
- 				UnescapePath: true,
+-				UnescapePath: true,
++				UnescapePath:          true,
 +				DisableStartupMessage: true,
  			}),
- 		Port: port,
- 		nui:  nui,
- 		l:    l,
+ 		Port:        port,
+ 		nui:         nui,
+ 		l:           l,
+ 		coreListens: newCoreListenGate(),
+ 		ctx:         context.Background(),
 -	}
 -	sLog, ok := l.(*slog.Logger)
 -	if ok {
@@ -33,7 +39,7 @@
  		Level: compress.LevelDefault,
 --- a/pkg/logging/slogger.go
 +++ b/pkg/logging/slogger.go
-@@ -25,7 +25,7 @@
+@@ -25,7 +25,7 @@ func NewSlogger(logLevel, output string) (*slog.Logger, error) {
  	if err != nil {
  		return nil, err
  	}
@@ -44,12 +50,13 @@
  	if output != "" {
 --- a/pkg/storage/docstore.go
 +++ b/pkg/storage/docstore.go
-@@ -15,9 +15,9 @@
- 
+@@ -16,10 +16,11 @@ type DB struct {
  func NewDocStore(path string) (*DB, error) {
  
--	opts := badger.DefaultOptions(path)
-+	opts := badger.DefaultOptions(path).WithLoggingLevel(badger.WARNING)
+ 	opts := badger.DefaultOptions(path).
++		WithLoggingLevel(badger.WARNING).
+ 		WithValueLogFileSize(32 << 20). // Badger maps twice this size: 64 MiB.
+ 		WithBlockCacheSize(16 << 20)
  	if path == "" || path == ":memory:" {
 -		opts = badger.DefaultOptions("").WithInMemory(true)
 +		opts = badger.DefaultOptions("").WithLoggingLevel(badger.WARNING).WithInMemory(true)

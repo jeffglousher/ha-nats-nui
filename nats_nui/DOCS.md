@@ -154,10 +154,10 @@ settings live solely in NUI. The NATS Provision local NUI option disables sharin
 
 ## Development payload inspection
 
-App 0.5.3 pins the development fork integration 46bca9281a3254a3ce66deb56c44faffc205991a
-(current CBOR/CDDL plus latest SUBJECTS explorer/watch), rather than the upstream
-release source. The server reports 0.9.3-ha-cbor-subjects.2+46bca928. Existing ingress,
-connection recovery and dependency overlays are retained.
+App 0.5.6 pins the development fork integration 50f96b4188d4134ee3d4eb76084f068ab69b1139
+(current CBOR/CDDL plus latest SUBJECTS explorer/watch and connection/WebSocket fixes),
+rather than the upstream release source. The server reports 0.9.4-pre.1+50f96b41. Existing
+ingress, connection recovery and dependency overlays are retained.
 
 Pick CBOR when inspecting agent-board messages. The bundled agent-board.cddl is a
 verbatim deployment copy of the authoritative contract in agent-message-board;

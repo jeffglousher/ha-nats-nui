@@ -1,6 +1,6 @@
-# Development container 0.5.4
+# Development container 0.5.6
 
-The app builds NUI fork commit `46bca9281a3254a3ce66deb56c44faffc205991a`
+The app builds NUI fork commit `50f96b4188d4134ee3d4eb76084f068ab69b1139` (`v0.9.4-pre.1`)
 with SUBJECTS/watch and CBOR/CDDL support. It bundles the schema version 1 board
 contract and preserves custom schemas and saved connections in the data volume.
 

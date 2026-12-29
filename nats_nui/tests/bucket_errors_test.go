@@ -13,7 +13,7 @@ import (
 type unavailablePool struct{}
 func (unavailablePool) Get(string) (*connection.NatsConn, error) { return nil, errors.New("test broker unavailable") }
 func (unavailablePool) Refresh(string) error { return nil }
-func (unavailablePool) Purge() {}
+func (unavailablePool) Invalidate(string) {}
 
 func TestHABucketUnavailableReturnsErrorWithoutPanic(t *testing.T) {
     app := NewServer("0", &Nui{ConnPool: unavailablePool{}}, slog.New(slog.NewTextHandler(io.Discard, nil)), false)
